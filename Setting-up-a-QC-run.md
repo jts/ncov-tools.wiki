@@ -35,13 +35,12 @@ offset: 0
 completeness_threshold: 0.9
 ```
 
-## Details of the metadata parameters
-### `data_root`
-The `data_root` parameter provides the root directory for the analysis run.  
-
-
 ## Optional configuration parameters:
 ```
 # full path the metadata file
 metadata: /path/to/metadata.tsv
+
+# full path to the ANNOVAR SARS-CoV-2 database files for annotating variants
+sarscov2db: /path/to/annovar/db/sarscov2/files
 ```
+
