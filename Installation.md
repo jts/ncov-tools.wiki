@@ -1,4 +1,4 @@
-`ncov-tools` is available on GitHub at: `https://github.com/jts/ncov-tools`.  `conda` is used to create and manage an environment with the required dependencies.
+`ncov-tools` is available on GitHub at: `https://github.com/jts/ncov-tools`.  The `conda` environment manager is used to create and manage an environment with the required dependencies which have been included in the `environment.yaml` file found in the `ncov-tools` repository.
 
 Download and install `conda` and documentation is available here:
 https://docs.conda.io/projects/conda/en/latest/user-guide/install/
