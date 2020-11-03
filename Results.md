@@ -1,0 +1,66 @@
+`ncov-tools` generates a number of results to determine the validity of the run and the corresponding samples.  These results are broken down to QC reports and plots to assist in visualizing tabular data.
+
+## Reports
+At the completion of the pipeline, reports are output in the `qc_reports` directory.  These include:
+* _summary_qc.tsv
+* _ambiguous_position_report.tsv
+* _mixture_report.tsv
+* _negative_control_report.tsv
+
+### _summary_qc.tsv
+The summary QC file provides an overview of genomic data across different files in aggregate.  The file contains columns listed as:
+```
+sample: the name of the sample
+run_name: the run name the sample can be found in
+num_consensus_snvs: the number of variants found in the consensus file
+num_consensus_n: the number of Ns in the consensus file
+num_consensus_iupac: the number of IUPAC codes (not including N) in the consensus file
+num_variants_snvs: the number of variants found in the iVar variants/VCF file
+num_variants_indel: the number of indels found in the iVar variants/VCF file
+num_variants_indel_triplet: number of indels from the iVar variants/VCF file with length as a multiple of 3
+mean_sequencing_depth: the mean sequencing depth across all the bases
+median_sequencing_depth: the median sequencing depth across all the bases
+qpcr_ct: the qPCR cycle threshold as defined in the metadata.yaml
+collection_date: the collection date (yyyy-mm-dd) as defined in the metadata.yaml
+num_weeks: the collection date as number of weeks since Jan 1, 2020
+scaled_variants_snvs: the number of variants taking genome completeness into consideration
+genome_completeness: the fraction of the genome covered with respect to the reference sequence
+qc_pass: the quality labels
+```
+
+
+### _ambiguous_position_report.tsv
+The ambiguous position report provides details on genomic positions and the number of samples with ambiguous bases called at a given position.  The file is tab separated and shows three columns:
+```
+position: the genomic position of the base
+count: the number of occurrences of the allele
+alleles: the alleles found at this location
+```
+
+
+### _mixture_report.tsv
+The mixture report generates a list of possible contaminated samples from variants in the `alleles.tsv` file in conjunction with pileup files.  The script used to generate the report identifies mutations recurrent in 2 or more samples with singletons discarded.  The 8 column report provides the following:
+```
+sample_a: the sample being analyzed
+sample_b: the sample being compared against sample_a
+variants_checked: the number of variants common between sample_a and sample_b being analyzed
+variants_mixed: the number of variants found to have potential mix with another sample
+read_support_allele_a: the count of reads supporting for allele A
+read_support_allele_b: the count of reads supporting allele B
+mixture_fraction:
+mixed_sites: the position, the mutation, the mixture fraction as a comma separated list for multiple sites
+```
+
+Variants common among 2 or more samples are compared and the allelic fractions are determined.  
+
+
+### _negative_control_report.tsv
+The negative control report provides information on amplicons detected in samples where no viral template should be found.  This is used to determine whether cross contamination may have occurred.
+
+```
+file: the amplicon_base_coverage.bed file for a given sample
+qc: the classification, should be one of WARN, PASS
+genome_covered_bases: number of bases from amplicons found
+genome_total_bases: the total number of bases in the genome
+genome_covered_fraction: the fraction of the genome found in the negative control
+amplicons_detected: the amplicon ID for the discovered amplicons
