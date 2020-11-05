@@ -58,8 +58,8 @@ Variants common among 2 or more samples are compared and the allelic fractions a
 The negative control report provides information on amplicons detected in samples where no viral template should be found.  This is used to determine whether cross contamination may have occurred.
 
 ```
-file: the amplicon_base_coverage.bed file for a given sample
-qc: the classification, should be one of WARN, PASS
+file:                    the amplicon_base_coverage.bed file for a given sample
+qc:                      the classification, should be one of WARN, PASS
 genome_covered_bases:    number of bases from amplicons found
 genome_total_bases:      the total number of bases in the genome
 genome_covered_fraction: the fraction of the genome found in the negative control
