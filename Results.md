@@ -23,11 +23,20 @@ median_sequencing_depth:    the median sequencing depth across all the bases
 qpcr_ct:                    the qPCR cycle threshold as defined in the metadata.yaml
 collection_date:            the collection date (yyyy-mm-dd) as defined in the metadata.yaml
 num_weeks:                  the collection date as number of weeks since Jan 1, 2020
-scaled_variants_snvs:       the number of variants taking genome completeness into consideration
+scaled_variants_snvs:       the number of variants taking genome completeness into consideration (num_variants_snvs / genome_completeness)
 genome_completeness:        the fraction of the genome covered with respect to the reference sequence
 qc_pass:                    the quality labels
 ```
 
+The criteria set for the various classifications in `qc_pass` include:
+
+* `INCOMPLETE_GENOME` -- `genome_completeness` < 0.5
+* `PARTIAL_GENOME` -- `genome_completeness` < 0.9
+* `POSSIBLE_FRAMESHIFT_INDELS` -- `num_variants_indel - num_variants_indel_triplet` > 0
+* `EXCESS_AMBIGUITY` -- `num_consensus_iupac` > 5
+* `EXCESS_VARIANTS` -- `scaled_variants_snvs` > `num_weeks * 0.75 + 15`
+
+If none of the above apply, the sample is classified as `PASS`.
 
 ### _ambiguous_position_report.tsv
 The ambiguous position report provides details on genomic positions and the number of samples with ambiguous bases called at a given position.  The file is tab separated and shows three columns:
@@ -36,7 +45,7 @@ position: the genomic position of the base
 count:    the number of occurrences of the allele
 alleles:  the alleles found at this location
 ```
-
+Multiple samples with ambiguous bases at the same position should be further investigated for possible contamination.
 
 ### _mixture_report.tsv
 The mixture report generates a list of possible contaminated samples from variants in the `alleles.tsv` file in conjunction with pileup files.  The script used to generate the report identifies mutations recurrent in 2 or more samples with singletons discarded.  The 8 column report provides the following:
@@ -64,3 +73,5 @@ genome_covered_bases:    number of bases from amplicons found
 genome_total_bases:      the total number of bases in the genome
 genome_covered_fraction: the fraction of the genome found in the negative control
 amplicons_detected:      the amplicon ID for the discovered amplicons
+```
+If negative control samples exhibit any amplicon, it should be inspected for contamination from a positive sample.
