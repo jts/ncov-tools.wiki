@@ -6,6 +6,7 @@ The `all_qc_sequencing` workflow step produces the following plots:
 * _depth_by_position_negative_control.pdf
 * _amplicon_depth_by_ct.pdf *_amplicon_covered_fraction.pdf
 * _amplicon_coverage_heatmap.pdf
+
 Each plot can provide QC details per sample.
 
 ### _depth_by_position.pdf
