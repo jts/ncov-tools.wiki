@@ -1,7 +1,31 @@
 `ncov-tools` generates a number of results to determine the validity of the run and the corresponding samples.  These results are broken down to QC reports and plots to assist in visualizing tabular data.
 
+## Plots
+The `all_qc_sequencing` workflow step produces the following plots:
+* _depth_by_position.pdf
+* _depth_by_position_negative_control.pdf
+* _amplicon_depth_by_ct.pdf *_amplicon_covered_fraction.pdf
+* _amplicon_coverage_heatmap.pdf
+Each plot can provide QC details per sample.
+
+### _depth_by_position.pdf
+This plot provides a per sample view of the genomic positions on the horizontal axis and a log10 scaled depth of coverage.  All samples have been merged into a single document for ease of managing.  If the `Ct` value is available, it will be listed in the title of the plot next to the sample name.
+
+### _depth_by_position_negative_control
+The negative control samples have been extracted from the `_depth_by_position.pdf` for a quick review of the controls.  Contamination may be a result if amplicons are expressed by negative controls.
+
+### _amplicon_depth_by_ct.pdf
+The _amplicon_depth_by_ct.pdf plot shows a per amplicon tiled view to show the impact of cycle threshold on coverage.  High `Ct` values (e.g. > 30) has shown lower coverages.
+
+### _amplicon_covered_fraction.pdf
+This plots provides a per amplicon view of samples and the fraction of the amplicon covered.
+
+### _amplicon_coverage_heatmap.pdf
+An overall view of the amplicon coverage is provided by this heatmap.  The horizontal axis has the amplicon ID and the vertical axis provides all samples in a given run.  The tile colours represents the log10 of the mean amplicon coverage for the amplicon.
+
+
 ## Reports
-At the completion of the pipeline, reports are output in the `qc_reports` directory.  These include:
+At the completion of the `all_qc_analysis` step of the pipeline, reports are output in the `qc_reports` directory.  These include:
 * _summary_qc.tsv
 * _ambiguous_position_report.tsv
 * _mixture_report.tsv
