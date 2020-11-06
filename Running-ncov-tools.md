@@ -15,7 +15,7 @@ This will generate the following plots (described in Results>Plots):
 * _depth_by_position.pdf
 * _depth_by_position_negative_control.pdf
 * _amplicon_depth_by_ct.pdf
-*_amplicon_covered_fraction.pdf
+* _amplicon_covered_fraction.pdf
 * _genome_completeness_by_ct.pdf
 
 
