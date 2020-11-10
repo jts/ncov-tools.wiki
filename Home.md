@@ -6,3 +6,4 @@
 * [Setting up the config.yaml file](https://github.com/jts/ncov-tools/wiki/Setting-up-the-config.yaml-file)
 * [Running `ncov-tools`](https://github.com/jts/ncov-tools/wiki/Running-ncov-tools)
 * [Results](https://github.com/jts/ncov-tools/wiki/Results)
+* [Tutoria](https://github.com/jts/ncov-tools/wiki/Tutorial)
