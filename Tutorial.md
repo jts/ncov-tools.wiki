@@ -3,10 +3,8 @@ Here we provide an example run using data from SRA and OICR.
 
 # Datasets
 
-Example dataset from SRA
+## Example dataset from SRA
 FASTQ files are provided by various international institutes and are publicly available in the Sequence Read Archive (SRA).  3 random samples sequenced on the Illumina platform were downloaded from SRA to demonstrate the output generated from `ncov-tools`.
-
-## SRA downloads
 
 The following samples were download from [SRA](https://www.ncbi.nlm.nih.gov/sra/?term=txid2697049%5BOrganism:noexp%5D%20NOT%200[Mbases):
 ```
@@ -32,7 +30,7 @@ SRX9446952: Amplicon-based sequencing of SARS-CoV-2: VA-DCLS-1856
 ARTIC PCR-tiling of viral cDNA (V3), sequenced by Illumina MiSeq with DNA Flex library prep-kit. Only reads aligned to SARS-CoV-2 reference (NC_045512.2) retained.
 ```
 
-Note that OICR has provided negative control FASTQ files.
+Note that OICR has provided negative control [FASTQ](https://github.com/simpsonlab/ncov-negativecontrols) files.
 
 
 
