@@ -71,7 +71,7 @@ ln -s ../../results/ncovIllumina_sequenceAnalysis_readMapping/<sample>.sorted.ba
 ln -s ../../results/ncovIllumina_sequenceAnalysis_makeConsensus/<sample>.primertrimmed.consensus.fa
 ln -s ../../results/ncovIllumina_sequenceAnalysis_callVariants/<sample>.variants.tsv
 ```
-7. If you haven’t installed the `ncov-tool` package, follow the [installation]() documentation.
+7. If you haven’t installed the `ncov-tool` package, follow the [installation](https://github.com/jts/ncov-tools/wiki/Installation) documentation.
 8. Run the `ncov-tools` pipeline:
 ```
 snakemake -s /path/to/Snakefile —cores <number of cores> all_qc_sequencing
