@@ -38,3 +38,11 @@ This step will generate the following reports (further described in Results>Repo
 * _ambiguous_position_report.tsv
 * _mixture_report.tsv
 * _negative_control_report.tsv
+
+
+## Run all workflows
+A general workflow rule was created to execute `all_qc_sequencing, all_qc_analysis, all_qc_reports`:
+```
+snakemake -s workflows/Snakefile —cores <number of cores> all
+```
+Once the rule is complete, all the output listed above will be generated.
